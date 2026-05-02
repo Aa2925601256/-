@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>复制口令</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Microsoft Yahei", sans-serif;
+        }
+        body {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            background: #fff;
+            padding: 20px;
+        }
+        .text-card {
+            width: 100%;
+            max-width: 500px;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 40px 30px;
+            text-align: center;
+        }
+        .copy-text {
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 40px;
+            line-height: 1.5;
+        }
+        .copy-btn {
+            width: 100%;
+            background: #4a7abc;
+            color: #fff;
+            border: none;
+            border-radius: 0 0 20px 20px;
+            padding: 18px;
+            font-size: 20px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+    <div class="text-card">
+        <div class="copy-text" id="targetText"></div>
+        <button class="copy-btn" onclick="copyText()">复制口令</button>
+    </div>
+
+    <script>
+        // --------------------------
+        // 1. 在这里按顺序填写你的所有文案（按你要的顺序写）
+        // --------------------------
+        const allTexts = [
+            "老板人特别有耐心，我这种小白问了一堆基础问题，都一一认真回复了",
+            "支持直接绑定收款账户，到手就能用，不错",
+            "老板态度特别好，沟通起来很舒服，有疑问都会耐心解释清楚",
+            "交接流程很规范，步骤讲得明明白白，新手也完全不用担心踩坑",
+            "多谢老板，后面会再来拿店的"
+        ];
+
+        // --------------------------
+        // 2. 轮询逻辑：按访问顺序分配，不重复
+        // --------------------------
+        function getCurrentIndex() {
+            // 用本地存储记录访问次数，每次打开自动+1
+            let count = localStorage.getItem('visitCount') || 0;
+            count = parseInt(count) + 1;
+            localStorage.setItem('visitCount', count);
+            
+            // 按顺序循环分配，超过文案总数后从头再来
+            return (count - 1) % allTexts.length;
+        }
+
+        // --------------------------
+        // 3. 页面加载时显示对应文案
+        // --------------------------
+        window.onload = function() {
+            const index = getCurrentIndex();
+            document.getElementById('targetText').innerText = allTexts[index];
+        }
+
+        // --------------------------
+        // 4. 复制按钮功能
+        // --------------------------
+        function copyText() {
+            const text = document.getElementById('targetText').innerText;
+            navigator.clipboard.writeText(text).then(() => {
+                alert('口令已复制！');
+            }).catch(() => {
+                alert('复制失败，请手动复制');
+            });
+        }
+    </script>
+</body>
+</html>
